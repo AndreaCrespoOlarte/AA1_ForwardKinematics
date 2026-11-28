@@ -31,7 +31,6 @@ public static class FK
         int joint = 0 // index del pivote
         )
     {
-
         Vector3 pivot = joints[joint].position;
 
         for (int index = joint + 1; index < joints.Count; index++)
@@ -43,6 +42,5 @@ public static class FK
             joints[index].position = pivot + newPseudoLink;
 
         }
-
     }
 }

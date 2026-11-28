@@ -6,22 +6,13 @@ public static class MyMath
     public const float TwoPi = 2f * PI;
     public const float HalfPi = PI / 2f;
 
-    // ------------------------------------------------------------
-    // SIN (Taylor series)
-    // sin(x) = x - x^3/3! + x^5/5! - x^7/7! + ...
-    // The series is only accurate near 0, so we first wrap the angle
-    // into [-PI/2, PI/2] using the symmetries of sine.
-    // ------------------------------------------------------------
     public static float Sin(float x)
     {
-        // 1. Wrap into [-PI, PI]
         x = x - TwoPi * Floor(x / TwoPi + 0.5f);
 
-        // 2. Fold into [-PI/2, PI/2]  (sin(PI - x) == sin(x))
         if (x > HalfPi) x = PI - x;
         else if (x < -HalfPi) x = -PI - x;
 
-        // 3. Taylor series: each term = previous * -x^2 / ((2n)(2n+1))
         float term = x;
         float sum = x;
         float x2 = x * x;
@@ -33,18 +24,11 @@ public static class MyMath
         return sum;
     }
 
-    // ------------------------------------------------------------
-    // COS  (cos(x) = sin(x + PI/2))
-    // ------------------------------------------------------------
     public static float Cos(float x)
     {
         return Sin(x + HalfPi);
     }
 
-    // ------------------------------------------------------------
-    // SQRT (Newton-Raphson / Babylonian method)
-    // Repeatedly improve a guess:  guess = (guess + x / guess) / 2
-    // ------------------------------------------------------------
     public static float Sqrt(float x)
     {
         if (x < 0f) return float.NaN;
@@ -60,12 +44,6 @@ public static class MyMath
         }
         return guess;
     }
-
-    // ------------------------------------------------------------
-    // ACOS (bisection using our own Cos)
-    // On [0, PI], cos is strictly decreasing, so we can binary-search
-    // for the angle whose cosine equals x.
-    // ------------------------------------------------------------
     public static float Acos(float x)
     {
         if (x > 1f || x < -1f) return float.NaN;
@@ -78,16 +56,13 @@ public static class MyMath
         {
             float mid = (low + high) * 0.5f;
             if (Cos(mid) > x)
-                low = mid;   // cos(mid) too big -> angle must be larger
+                low = mid;
             else
                 high = mid;
         }
         return (low + high) * 0.5f;
     }
 
-    // ------------------------------------------------------------
-    // Helpers (so we don't rely on System.Math / Mathf)
-    // ------------------------------------------------------------
     public static float Abs(float x)
     {
         return x < 0f ? -x : x;
@@ -95,7 +70,28 @@ public static class MyMath
 
     public static float Floor(float x)
     {
-        int i = (int)x;               // truncates toward zero
-        return (x < i) ? i - 1 : i;   // fix up negatives
+        int i = (int)x;
+        return (x < i) ? i - 1 : i;
     }
+
+    public static float Atan2(float y, float x)
+    {
+        if (x == 0f && y == 0f) return 0f;
+
+        float ax = Abs(x), ay = Abs(y);
+
+        bool swap = ay > ax;
+        float z = swap ? ax / ay : ay / ax;
+        float z2 = z * z;
+
+        float a = z * (0.9998660f + z2 * (-0.3302995f + z2 * (0.1801410f
+                    + z2 * (-0.0851330f + z2 * 0.0208351f))));
+
+        if (swap) a = HalfPi - a;
+        if (x < 0f) a = PI - a; 
+        if (y < 0f) a = -a;
+
+        return a;
+    }
+
 }
