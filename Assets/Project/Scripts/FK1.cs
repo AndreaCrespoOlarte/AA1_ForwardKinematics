@@ -15,61 +15,61 @@ public class FK1 : MonoBehaviour
 
     public List<float> previousAngles = new List<float>();
 
-    Vector3 axis = new Vector3(0.0f, 0.0f, 1.0f);
+    //Vector3 axis = new Vector3(0.0f, 0.0f, 1.0f); Necesitaremos almacenar todos los ejes
+    
+    private List<MyVector3> allAxis = new List<MyVector3>();
 
     private float time = 0.0f;
     public float dt = 0.02f;
 
-  
-
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         CreateLinks();
         InitializeLineRenderer(links, joints);
 
         for (int i = 0; i < links.Count; i++) {
+            hinges[i].axis.Normalize(); 
+            allAxis.Add(hinges[i].axis);
 
             MyQuaternion q0 = MyQuaternion.IdentityQuaternion();
-
             float targetAngle = hinges[i].AngleConstraint(targetAngles[i]);
-            MyQuaternion q1 = new MyQuaternion(axis, targetAngle);
+            MyQuaternion q1 = new MyQuaternion(hinges[i].axis, targetAngle);
 
             initialRotations.Add(q0);
             finalRotations.Add(q1);
 
             previousAngles.Add(0f);
-        
-        
         }
-
-        
     }
 
-    // Update is called once per frame
     void Update()
     {
-        if (time < 1.0f) {
-
-            for (int i = 0; i < hinges.Count; i++)
+        for (int i = 0; i < hinges.Count; i++)
             {
-
-
                 MyQuaternion q = Interpolation.SLERP(initialRotations[i], finalRotations[i], time);
 
-                float currentAngle = 2.0f * Mathf.Atan2(q.z, q.w);
-
+                //float currentAngle = 2.0f * Mathf.Atan2(q.z, q.w);
+                float s = q.x * hinges[i].axis.x + 
+                    q.y * hinges[i].axis.y + 
+                    q.z * hinges[i].axis.z;
+                float currentAngle = 2f * MyMath.Atan2(s, q.w); 
+                
                 float deltaAngle = currentAngle - previousAngles[i];
-                FK.ApplyFK(joints, axis, deltaAngle, i);
-
-
                 previousAngles[i] = currentAngle;
+
+                MyQuaternion dq = new MyQuaternion(allAxis[i], deltaAngle); 
+                FK.ApplyFK(joints,dq, i);
+
+                for(int j = i; j < allAxis.Count; j++)
+                    allAxis[j] = Rotation3D.QuaternionRot(allAxis[j], dq);
                 
             }
             UpdateVisualLinks();
             time = Math.Min(time + dt, 1.0f);
 
-        }
+            for (int i = 0; i < hinges.Count; i++)
+                Debug.DrawRay(joints[i].position, allAxis[i] * 0.5f, Color.red);
+        
 
     }
    
