@@ -65,7 +65,7 @@ public class FK1 : MonoBehaviour
                 
             }
             UpdateVisualLinks();
-            time = Math.Min(time + dt, 1.0f);
+            time = MyMath.Min(time + dt, 1.0f);
 
             for (int i = 0; i < hinges.Count; i++)
                 Debug.DrawRay(joints[i].position, allAxis[i] * 0.5f, Color.red);

@@ -1,8 +1,7 @@
 using System;
 using UnityEngine;
-using UnityEditorInternal;
-using Unity.VisualScripting;
 
+[Serializable]
 public struct MyQuaternion {
 
     public float w; //scalar part
@@ -18,12 +17,12 @@ public struct MyQuaternion {
 
     }
 
-    public MyQuaternion(Vector3 axis, float angle) {
+    public MyQuaternion(MyVector3 axis, float angle) {
 
 
         float halfAngle = angle * 0.5f;
-        float s = (float)Math.Sin(halfAngle);
-        float c = (float)Math.Cos(halfAngle);
+        float s = (float)MyMath.Sin(halfAngle);
+        float c = (float)MyMath.Cos(halfAngle);
 
         this.w = c;
         this.x = axis.x * s;
@@ -38,7 +37,7 @@ public struct MyQuaternion {
 
     public float Norm() {
 
-        return (float)Math.Sqrt(w * w + x * x + y * y + z * z);
+        return (float)MyMath.Sqrt(w * w + x * x + y * y + z * z);
 
     }
 
