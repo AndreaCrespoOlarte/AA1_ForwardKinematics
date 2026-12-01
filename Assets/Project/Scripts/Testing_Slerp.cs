@@ -2,18 +2,17 @@ using UnityEngine;
 
 public class Testing_Slerp : MonoBehaviour
 {
-
     public Transform objetoA;
 
     private float time = 0.0f;
     public float dt = 0.02f;
 
-    public float angleRotation = Mathf.PI / 2;
-    public Vector3 RotationAxis = new Vector3(0.0f, 0.0f, 1.0f);
+    public float angleRotation = MyMath.PI / 2;
+    public MyVector3 RotationAxis = new MyVector3(0.0f, 0.0f, 1.0f);
 
     MyQuaternion initialQuaternion;
 
-    Vector3 initialPosition;
+    MyVector3 initialPosition;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -29,11 +28,11 @@ public class Testing_Slerp : MonoBehaviour
         {
             //MyQuaternion currentQuaternion = Interpolation.SLERP(initialQuaternion, finalQuaternion, time);
             MyQuaternion currentQuaternion = Interpolation.SLERP(initialQuaternion, angleRotation, RotationAxis, time);
-            Vector3 pA = Rotation3D.QuaternionRot(initialPosition, currentQuaternion);
+            MyVector3 pA = Rotation3D.QuaternionRot(initialPosition, currentQuaternion);
 
             objetoA.position = pA;
 
-            time = Mathf.Min(time + dt, 1.0f);
+            time = MyMath.Min(time + dt, 1.0f);
 
 
         }

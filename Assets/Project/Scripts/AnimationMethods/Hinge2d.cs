@@ -7,7 +7,7 @@ public class Hinge2d
     public float minAngle;
     private float currentAngle = 0.0f;
 
-    public Vector3 axis = Vector3.forward;
+    public MyVector3 axis = MyVector3.forward;
 
     public Hinge2d(float maxAngle, float minAngle) { 
     

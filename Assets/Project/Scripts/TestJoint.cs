@@ -18,13 +18,13 @@ public class TestJoint : MonoBehaviour
     public float maxTwist = 30f;
 
     private MyQuaternion initialJointPosition; 
-    private Vector3 Link;
+    private MyVector3 Link;
 
     private bool rotate = true;
 
     private void Start()
     {
-        Quaternion startingRotation = ballJoint.rotation;
+        MyQuaternion startingRotation = ballJoint.rotation;
         initialJointPosition = new MyQuaternion(startingRotation.w, startingRotation.x,
                                                 startingRotation.y, startingRotation.z);
         initialJointPosition.Normalize(); 
@@ -40,17 +40,17 @@ public class TestJoint : MonoBehaviour
     {
         if (rotate)
         {
-            float swingX = targetSwingXDegrees * Mathf.PI / 180f; //En el proyecto hay que implementar una funcion para esto
-            float swingY = targetSwingYDegrees * Mathf.PI / 180f;
-            float twist = targetTwistDegrees * Mathf.PI / 180f;
+            float swingX = MyMath.DegreesToRadians(targetSwingXDegrees);
+            float swingY = MyMath.DegreesToRadians(targetSwingYDegrees);
+            float twist = MyMath.DegreesToRadians(targetTwistDegrees);
 
-            MyQuaternion requestedSwing = SwingTwist.FromSwingCoordinates(new Vector2(swingX, swingY));
-            MyQuaternion requestedTwist = new MyQuaternion(new Vector3(0f, 0f, 1f), twist);
+            MyQuaternion requestedSwing = SwingTwist.FromSwingCoordinates(new MyVector2(swingX, swingY));
+            MyQuaternion requestedTwist = new MyQuaternion(new MyVector3(0f, 0f, 1f), twist);
             MyQuaternion requested = MyQuaternion.Multiply(requestedSwing, requestedTwist);
 
-            float coneLimit = coneAngleLimit * Mathf.PI / 180f;
-            float lowerTwist = minTwist * Mathf.PI / 180f;
-            float upperTwist = maxTwist * Mathf.PI / 180f;
+            float coneLimit = MyMath.DegreesToRadians(coneAngleLimit);
+            float lowerTwist = MyMath.DegreesToRadians(minTwist);
+            float upperTwist = MyMath.DegreesToRadians(maxTwist);
 
             BallAndSocket constraint = new BallAndSocket(coneLimit, lowerTwist, upperTwist);
 

@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class BallAndSocket : MonoBehaviour
+public class BallAndSocket
 {
     private float coneAngle; 
     private float minTwist; 
@@ -18,9 +18,9 @@ public class BallAndSocket : MonoBehaviour
         MyQuaternion q_twist, q_swing;
         SwingTwist.Decompose(requested, out q_swing, out q_twist); 
 
-        Vector2 swing = SwingTwist.GetAxisSwing(q_swing);
+        MyVector2 swing = SwingTwist.GetAxisSwing(q_swing);
 
-        float swingAngle = (float)Mathf.Sqrt(swing.x * swing.x + swing.y * swing.y);
+        float swingAngle = (float)MyMath.Sqrt(swing.x * swing.x + swing.y * swing.y);
 
         if (swingAngle > coneAngle && swingAngle > 0f)
         {
@@ -33,7 +33,7 @@ public class BallAndSocket : MonoBehaviour
         twistAngle = SwingTwist.Clamp(twistAngle, minTwist, maxTwist);
 
         q_swing = SwingTwist.FromSwingCoordinates(swing); 
-        q_twist = new MyQuaternion(new Vector3(0f,0f,1f), twistAngle);
+        q_twist = new MyQuaternion(new MyVector3(0f,0f,1f), twistAngle);
 
         MyQuaternion q = MyQuaternion.Multiply(q_twist, q_swing);
         q.Normalize();

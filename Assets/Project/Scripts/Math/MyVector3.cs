@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class MyVector3
+public struct MyVector3
 {
     public MyVector3(float _x, float _y, float _z) { x = _x; y = _y; z = _z; }
 
@@ -8,16 +8,20 @@ public class MyVector3
     public float y; 
     public float z;
 
-    // Automatically converts MyVector3 -> UnityEngine.Vector3
+    public static MyVector3 forward = new MyVector3(0, 0, 1);
+
+    // Hace la conversión de los vectores de Unity a los nuestros
     public static implicit operator Vector3(MyVector3 v)
     {
         return new Vector3(v.x, v.y, v.z);
     }
-
-    // Automatically converts UnityEngine.Vector3 -> MyVector3
     public static implicit operator MyVector3(Vector3 v)
     {
         return new MyVector3(v.x, v.y, v.z);
+    }
+    public static implicit operator MyVector3(MyVector2 v)
+    {
+        return new MyVector3(v.x, v.y, 0);
     }
 
     public float Magnitude()

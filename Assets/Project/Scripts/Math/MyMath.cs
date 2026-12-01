@@ -1,10 +1,9 @@
-using UnityEngine;
-
 public static class MyMath
 {
     public const float PI = 3.14159265358979f;
     public const float TwoPi = 2f * PI;
     public const float HalfPi = PI / 2f;
+    public const float Infinity = float.PositiveInfinity;
 
     public static float Sin(float x)
     {
@@ -94,4 +93,22 @@ public static class MyMath
         return a;
     }
 
+    public static float Clamp(float value, float min, float max)
+    {
+        if (value < min) return min;
+        if (value > max) return max;
+        
+        return value;
+    }
+
+    public static float Min(float a, float b)
+    {
+        if (a < b) return a;
+        return b;
+    }
+
+    public static float DegreesToRadians(float a)
+    {
+        return a * MyMath.PI / 180f;
+    }
 }

@@ -10,13 +10,6 @@ public class RobotMovement : MonoBehaviour
     private float moveInput;
     private float turnInput;
 
-    private void Start()
-    {
-        MyVector3 v = new MyVector3 (3f, 4f, 0f);
-        v = v.Normalize();
-        Debug.Log(v.x + " " + v.Magnitude());
-    }
-
     void Update()
     {
         moveInput = 0f;
