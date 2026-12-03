@@ -14,7 +14,7 @@ public class DropZone : MonoBehaviour
 
     private bool win = false;
 
-    [SerializeField] TextMeshProUGUI winCanvas;
+    [SerializeField] private TextMeshProUGUI winCanvas;
 
     private void Start()
     {
@@ -35,9 +35,9 @@ public class DropZone : MonoBehaviour
 
         if (delivered && !win)
         {
+            Debug.Log("AAA"); 
             win = true;
-
-            winCanvas.enabled = true;
+            winCanvas.gameObject.SetActive(true);
         }
     }
 }
