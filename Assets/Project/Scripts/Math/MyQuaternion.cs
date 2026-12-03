@@ -19,6 +19,7 @@ public struct MyQuaternion {
 
     public MyQuaternion(MyVector3 axis, float angle) {
 
+        axis = axis.Normalize();
 
         float halfAngle = angle * 0.5f;
         float s = (float)MyMath.Sin(halfAngle);
@@ -53,7 +54,7 @@ public struct MyQuaternion {
 
         return new MyQuaternion(w / norm, x / norm, y / norm, z / norm);
 
-        }
+    }
 
 
 
@@ -72,6 +73,11 @@ public struct MyQuaternion {
             );
 
     
+    }
+
+    public MyVector3 Rotate(MyVector3 v)
+    {
+        return Rotation3D.QuaternionRot(v, this);
     }
 
     public static float ScalarProduct(MyQuaternion a, MyQuaternion b) {

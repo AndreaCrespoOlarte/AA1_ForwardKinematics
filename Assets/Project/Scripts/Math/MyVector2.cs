@@ -1,5 +1,7 @@
+using System;
 using UnityEngine;
 
+[Serializable]
 public struct MyVector2
 {
     public MyVector2(float _x, float _y) { x = _x; y = _y; }
@@ -19,5 +21,10 @@ public struct MyVector2
     public static implicit operator MyVector2(Vector3 v)
     {
         return new MyVector2(v.x, v.y);
+    }
+
+    public float Magnitude()
+    {
+        return MyMath.Sqrt(x * x + y * y);
     }
 }

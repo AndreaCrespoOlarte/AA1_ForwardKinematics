@@ -1,46 +1,24 @@
-using System.Collections.Generic;
-using UnityEngine;
-
 public static class FK
 {
-    public static void ApplyFK(
-        List<Transform> joints,
-        MyVector3 axis,
-        float angle,
-        int joint = 0 // index del pivote
-        )
+    public static void ComputeChain(
+        MyVector3 basePosition,
+        MyQuaternion baseRotation,
+        MyQuaternion[] localRotations,
+        MyVector3[] localLinks,
+        MyVector3[] positions,
+        MyQuaternion[] rotations)
     {
+        MyQuaternion accumulated = baseRotation;
+        MyVector3 p = basePosition;
+        positions[0] = p;
 
-        MyVector3 pivot = joints[joint].position;
-
-        for (int index = joint + 1; index < joints.Count; index++) {
-
-            MyVector3 pseudoLink = joints[index].position - pivot;
-            MyVector3 newPseudoLink = Rotation3D.QuaternionRot(pseudoLink, angle, axis);
-
-            joints[index].position = pivot + newPseudoLink;                  
-
-        }   
-    
-    }
-
-
-    public static void ApplyFK(
-        List<Transform> joints,
-        MyQuaternion rotation,
-        int joint = 0 // index del pivote
-        )
-    {
-        MyVector3 pivot = joints[joint].position;
-
-        for (int index = joint + 1; index < joints.Count; index++)
+        for (int i = 0; i < localRotations.Length; i++)
         {
+            accumulated = MyQuaternion.Multiply(accumulated, localRotations[i]).Normalize();
+            rotations[i] = accumulated;
 
-            MyVector3 pseudoLink = joints[index].position - pivot;
-            MyVector3 newPseudoLink = Rotation3D.QuaternionRot(pseudoLink, rotation);
-
-            joints[index].position = pivot + newPseudoLink;
-
+            p = p + Rotation3D.QuaternionRot(localLinks[i], accumulated);
+            positions[i + 1] = p;
         }
     }
 }

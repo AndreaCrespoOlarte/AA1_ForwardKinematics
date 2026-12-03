@@ -32,10 +32,10 @@ public class RobotMovement : MonoBehaviour
 
         if (turnInput != 0f)
         {
-            float angle = turnInput * turningVelocity * Time.fixedDeltaTime * (MyMath.PI / 180f);
+            float angle = turnInput * MyMath.DegreesToRadians(turningVelocity) * Time.fixedDeltaTime;
 
             MyQuaternion current = rb.rotation;                    // Quaternion -> MyQuaternion
-            MyQuaternion delta = new MyQuaternion(Vector3.up, angle);
+            MyQuaternion delta = new MyQuaternion(MyVector3.up, angle);
 
             rb.MoveRotation((MyQuaternion.Multiply(current, delta)).Normalize());        // MyQuaternion -> Quaternion
         }
