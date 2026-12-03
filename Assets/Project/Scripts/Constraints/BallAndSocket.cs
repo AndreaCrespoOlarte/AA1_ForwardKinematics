@@ -36,7 +36,7 @@ public class BallAndSocket
         q_twist = new MyQuaternion(new MyVector3(0f,0f,1f), twistAngle);
 
         MyQuaternion q = MyQuaternion.Multiply(q_twist, q_swing);
-        q.Normalize();
+        q = q.Normalize();
 
         return q; 
     }

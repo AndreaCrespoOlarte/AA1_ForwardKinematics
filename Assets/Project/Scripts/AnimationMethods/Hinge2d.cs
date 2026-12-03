@@ -9,23 +9,22 @@ public class Hinge2d
 
     public MyVector3 axis = MyVector3.forward;
 
-    public Hinge2d(float maxAngle, float minAngle) { 
-    
+    public Hinge2d() { }
+
+    public Hinge2d(float maxAngle, float minAngle) {
+
      this.maxAngle = maxAngle;
      this.minAngle = minAngle;
     }
 
     public float AngleConstraint(float angle) {
 
-        if (angle < minAngle) return minAngle;
-        if(angle > maxAngle) return maxAngle;
+        return MyMath.Clamp(angle, minAngle, maxAngle);
 
-        return angle;
-        
     }
 
-    public float GetRotation(float targetAngle) { 
-    
+    public float GetRotation(float targetAngle) {
+
         float constrainedAngle= AngleConstraint(targetAngle);
         float deltaAngle = constrainedAngle - currentAngle;
         currentAngle = constrainedAngle;

@@ -107,8 +107,14 @@ public static class MyMath
         return b;
     }
 
+
     public static float DegreesToRadians(float a)
     {
         return a * MyMath.PI / 180f;
+    }
+
+    public static float RadiansToDegrees(float a)
+    {
+        return a * 180f / MyMath.PI;
     }
 }
