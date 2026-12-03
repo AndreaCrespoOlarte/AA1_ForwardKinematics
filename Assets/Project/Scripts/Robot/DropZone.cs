@@ -33,7 +33,7 @@ public class DropZone : MonoBehaviour
 
         rend.material.color = delivered ? deliveredColor : originalColor;
 
-        if (delivered)
+        if (delivered && !win)
         {
             win = true;
 

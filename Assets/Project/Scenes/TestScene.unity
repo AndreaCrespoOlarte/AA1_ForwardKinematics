@@ -3828,7 +3828,7 @@ MonoBehaviour:
   robot: {fileID: 3100000063}
   deliveredColor: {r: 0, g: 1, b: 0, a: 1}
   delivered: 0
-  winCanvas: {fileID: 1373986209}
+  winCanvas: {fileID: 768632429}
 --- !u!1 &3100000203
 GameObject:
   m_ObjectHideFlags: 0
