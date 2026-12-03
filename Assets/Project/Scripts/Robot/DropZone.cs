@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 
 public class DropZone : MonoBehaviour
@@ -6,10 +7,14 @@ public class DropZone : MonoBehaviour
     public MyRobotController robot;
     public Color deliveredColor = Color.green;
 
-    public bool Delivered { get; private set; }
+    public bool delivered; 
 
     private Renderer rend;
     private Color originalColor;
+
+    private bool win = false;
+
+    [SerializeField] TextMeshProUGUI winCanvas;
 
     private void Start()
     {
@@ -24,8 +29,15 @@ public class DropZone : MonoBehaviour
         MyVector3 s = transform.lossyScale;
 
         bool inside = MyMath.Abs(p.x - c.x) <= s.x * 0.5f && MyMath.Abs(p.z - c.z) <= s.z * 0.5f;
-        Delivered = inside && !robot.IsHolding;
+        delivered = inside && !robot.IsHolding;
 
-        rend.material.color = Delivered ? deliveredColor : originalColor;
+        rend.material.color = delivered ? deliveredColor : originalColor;
+
+        if (delivered)
+        {
+            win = true;
+
+            winCanvas.enabled = true;
+        }
     }
 }
